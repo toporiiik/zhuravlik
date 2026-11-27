@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Зоркий — подготовка к ЦТ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{--bg1:#EEF0FF;--bg2:#FFEFF6;--card:rgba(255,255,255,.82);--ink:#1D1B3A;--mute:#7A7897;--line:rgba(29,27,58,.08);--acc:#7C5CFF;--acc2:#FF6FB1;--ok:#22B07D;--bad:#E5484D;--sh:0 8px 26px rgba(60,40,140,.10);--ease:cubic-bezier(.2,.85,.25,1);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg1:#0E1024;--bg2:#1B1039;--card:rgba(255,255,255,.07);--ink:#F2F0FF;--mute:#A3A0C8;--line:rgba(255,255,255,.1);--sh:0 8px 26px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;color:var(--ink);font:500 15px/1.4 Manrope,system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 90% 0,color-mix(in srgb,var(--acc) 22%,transparent),transparent),radial-gradient(50% 35% at 0 100%,color-mix(in srgb,var(--acc2) 18%,transparent),transparent)}
+#app{position:relative;max-width:560px;margin:0 auto;padding:66px 16px 130px}
+h1{font:700 24px/1.15 Unbounded,Manrope,sans-serif;margin:6px 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button,.row,.sc,.prof,.chip{transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .25s,color .25s}
+button:active,.row:active,.sc:active,.prof:active{transform:scale(.95)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.enter>*{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*50ms)}
+.hero{display:flex;gap:18px;align-items:center;padding:20px;border-radius:28px;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 16px 36px color-mix(in srgb,var(--acc) 38%,transparent);margin-bottom:16px}
+.rw{position:relative;width:96px;height:96px;flex:none}
+.rw svg{transform:rotate(-90deg)}
+.rw .tr{stroke:rgba(255,255,255,.28)}
+.rw .rg{stroke:#fff;stroke-linecap:round;stroke-dasharray:251.3;transition:stroke-dashoffset 1.2s var(--ease)}
+.rw b{position:absolute;inset:0;display:grid;place-items:center;font:700 20px Unbounded,sans-serif}
+.hi{font-weight:800;font-size:17px;overflow-wrap:anywhere}
+.big{font:700 40px/1.1 Unbounded,sans-serif;margin-top:4px}
+.hs{opacity:.9;font-size:14px}
+.chips{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto;padding:2px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:8px 16px;white-space:nowrap;font-weight:700;color:var(--mute)}
+.chip.on{background:var(--ink);color:var(--bg1);border-color:var(--ink)}
+:root[data-theme="dark"] .chip.on{color:#0E1024}
+.row{display:flex;gap:12px;align-items:center;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--sh)}
+.row .main{flex:1;min-width:0}
+.t{font-weight:700;overflow-wrap:anywhere;transition:color .3s,opacity .3s}
+.done .t{text-decoration:line-through;color:var(--mute)}
+.meta{font-size:13px;color:var(--mute);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.late{color:var(--bad)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.ck{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;padding:0;color:#fff}
+.ck svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22}
+.done .ck{background:var(--ok);border-color:var(--ok)}
+.done .ck svg{stroke-dashoffset:0}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+.pop .ck{animation:pop .45s var(--ease)}
+.pop .ck svg{animation:draw .35s .1s var(--ease) both}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc{border:0;text-align:left;color:#fff;border-radius:24px;padding:16px;min-height:140px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh)}
+.sc .e{font-size:32px;line-height:1.1;margin-bottom:auto}
+.sc .t{color:#fff;font-weight:800}
+.sc .meta{color:rgba(255,255,255,.88);margin:0}
+.sc .bar{height:6px;background:rgba(255,255,255,.3);border-radius:6px;margin-top:8px;overflow:hidden}
+.sc .bar i{display:block;height:100%;background:#fff;border-radius:6px;transition:width .9s var(--ease)}
+.empty{text-align:center;color:var(--mute);padding:40px 12px}
+.empty b{display:block;font-size:44px;margin-bottom:8px}
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(360px,calc(100% - 32px));display:flex;padding:6px;border-radius:30px;background:var(--card);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--line);box-shadow:0 12px 34px rgba(30,20,90,.18);z-index:5}
+nav .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:24px;background:linear-gradient(135deg,var(--acc),var(--acc2));transition:transform .45s var(--ease)}
+nav button{position:relative;flex:1;border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;font-size:11px;font-weight:800}
+nav button.on{color:#fff}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}
+nav button.on svg{transform:scale(1.1)}
+nav button[data-tab=settings].on svg{transform:rotate(90deg) scale(1.1)}
+.fab{position:fixed;right:max(18px,calc(50% - 262px));bottom:calc(92px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:20px;border:0;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 12px 28px color-mix(in srgb,var(--acc) 45%,transparent);display:grid;place-items:center;z-index:4}
+.fab svg{width:26px;height:26px;stroke:#fff;stroke-width:2.6;stroke-linecap:round;transition:transform .3s var(--ease)}
+.fab:active svg{transform:rotate(90deg)}
+.btn{border:0;border-radius:16px;padding:13px 16px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.d{background:none;color:var(--bad)}
+.prof{display:flex;gap:14px;align-items:center;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;padding:18px;margin-bottom:12px;box-shadow:var(--sh);cursor:pointer}
+.ava{width:68px;height:68px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 30px Unbounded,sans-serif;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.prof .n{font:700 18px Unbounded,Manrope,sans-serif;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 6px;text-align:center;box-shadow:var(--sh)}
+.stats b{display:block;font:700 20px Unbounded,sans-serif}
+.stats span{font-size:12px;color:var(--mute)}
+.sec{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.sec h3{margin:0 0 4px;font-size:15px}
+.sw{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 0 transparent}
+.sw button.on{border-color:var(--card);box-shadow:0 0 0 3px var(--ink);transform:scale(1.05)}
+.seg{display:flex;gap:6px;margin-top:6px}
+.seg button{flex:1;border:1px solid var(--line);background:none;border-radius:14px;padding:10px 4px;font-weight:700;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg1);border-color:var(--ink)}
+:root[data-theme="dark"] .seg button.on{color:#0E1024}
+.ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(12,10,36,0);transition:background .3s;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}
+.ov.show{background:rgba(12,10,36,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet{width:100%;max-width:560px;max-height:92%;overflow:auto;background:var(--bg1);border-radius:28px 28px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .42s var(--ease)}
+:root[data-theme="dark"] .sheet{background:#1A1636}
+.ov.show .sheet{transform:none}
+.grab{display:block;width:42px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 14px}
+.sheet h2{margin:0 0 6px;font:700 19px Unbounded,Manrope,sans-serif}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px;font-weight:700}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;outline:0;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+input.err{border-color:var(--bad)}
+textarea{min-height:84px;resize:vertical}
+.acts{display:flex;gap:8px;margin-top:18px}.acts .btn{flex:1}
+.gear{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(16px,calc(50% - 264px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;z-index:6;box-shadow:var(--sh);padding:0}
+.gear svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--ease)}
+.gear:active svg{transform:rotate(120deg)}
+.ov.full .sheet{max-height:94%;min-height:60%}
+.res{text-align:center;margin:18px 0 4px}
+.res b{font:700 52px/1.1 Unbounded,sans-serif;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.res span{color:var(--mute);font-weight:700}
+.meter{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .7s var(--ease)}
+.cr{display:flex;gap:8px;margin-top:8px}.cr select{flex:1;min-width:0}.cr input{width:96px;flex:none;text-align:center}
+.verdict{padding:12px 14px;border-radius:16px;font-weight:700;margin-top:12px;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.verdict.no{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.info p,.info li{margin:6px 0 0;color:var(--mute)}.info ul{padding-left:18px;margin:4px 0 0}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;margin-top:10px;font-weight:700;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent);animation:pop .4s var(--ease)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent);animation:shake .4s}
+.opt.dim{opacity:.55}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.qt{font-size:18px;font-weight:800;line-height:1.35;margin:4px 0 6px}
+.expl{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.back{margin-bottom:12px}
+.score{font:700 56px/1.1 Unbounded,sans-serif;text-align:center;margin:8px 0}
+.pb{flex:none;min-width:60px;text-align:center;padding:9px 10px;border-radius:14px;font-weight:800;color:#fff}
+.ch-h{background:var(--ok)}.ch-m{background:#D99A1F}.ch-l{background:var(--bad)}
+.del{flex:none;width:38px;height:38px;border:0;background:none;color:var(--mute);display:grid;place-items:center;border-radius:12px;padding:0}
+.del svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.del:active{color:var(--bad)}
+.row.out{opacity:0;transform:translateX(44px) scale(.96);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+@media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"><div class="ind"></div>
+<button data-tab="practice"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>Задания</button>
+<button data-tab="tasks"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Напоминания</button>
+<button data-tab="subjects"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>Предметы</button>
+<button data-tab="admission"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v5"/></svg>Поступление</button>
+</nav>
+<button class="gear" id="gear" aria-label="Настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+<script>
+(function(){
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand()}catch(e){}}
+var hap=function(){try{tg.HapticFeedback.impactOccurred("light")}catch(e){}};
+var KEY="zorkiy-ct-v1",NAV=["practice","tasks","subjects","admission"];
+var PAL=[["#7C5CFF","#FF6FB1"],["#2F80ED","#35D0BA"],["#F2994A","#F25C78"],["#12B886","#7BD88F"],["#E8590C","#FAB005"],["#D6336C","#9775FA"]];
+var uid=function(){return Math.random().toString(36).slice(2,9)};
+var iso=function(){return new Date().toLocaleDateString("sv")};
+var ST=[[/матем/i,["Повторить формулы сокращённого умножения","Решить 10 уравнений и неравенств","Разобрать планиметрию: треугольники и окружности","Решить вариант ЦТ по математике"]],
+[/^\s*русск/i,["Повторить правописание приставок","Выучить правила Н и НН","Разобрать типы сочинений и аргументы","Решить вариант ЦТ по русскому языку"]],
+[/мова|беларуск|белорусск/i,["Повторить правила правописания","Выучить правила произношения","Решить вариант ЦТ по белорусскому языку"]],
+[/физик/i,["Выучить формулы кинематики","Решить 10 задач по динамике","Разобрать законы постоянного тока","Решить вариант ЦТ по физике"]],
+[/хим/i,["Выучить таблицу растворимости","Расставить коэффициенты в 10 реакциях","Решить задачи на молярную массу","Решить вариант ЦТ по химии"]],
+[/биолог/i,["Повторить строение клетки","Решить 5 задач по генетике","Выучить системы органов человека","Решить вариант ЦТ по биологии"]],
+[/истор/i,["Составить ленту времени по ключевым датам","Выучить даты и личности Средневековья","Разобрать события XX века","Решить вариант ЦТ по истории"]],
+[/англ|иностр|немец|франц/i,["Повторить времена глаголов","Выучить 30 новых слов","Выполнить задания на аудирование","Решить вариант ЦТ по иностранному языку"]],
+[/общест/i,["Повторить основы Конституции","Выучить ключевые термины по экономике","Решить 20 тестовых заданий","Решить вариант ЦТ по обществоведению"]],
+[/географ/i,["Повторить страны и столицы по карте","Разобрать природные зоны и климат","Решить задачи на масштаб и карты","Решить вариант ЦТ по географии"]],
+[/информат/i,["Повторить системы счисления","Разобрать алгоритмы и блок-схемы","Решить 10 задач на программирование","Решить вариант ЦТ по информатике"]]];
+function starters(s,ex){var out=[];ST.forEach(function(p){if(p[0].test(s.name)){p[1].forEach(function(t){if(!ex.concat(out).some(function(x){return x.subj===s.id&&x.title===t}))out.push({id:uid(),title:t,subj:s.id,due:"",done:false,note:""})})}});return out}
+function defaults(){var m=uid(),r=uid(),f=uid();var D={
+ settings:{name:"",avatar:"🎓",grade:"11 класс",year:"2027",target:"",daily:3,examDate:"",acc:0,theme:"auto"},
+ subjects:[{id:m,name:"Математика",emoji:"📐",color:0,date:"",goal:80},{id:r,name:"Русский язык",emoji:"📖",color:1,date:"",goal:80},{id:f,name:"Физика",emoji:"⚛️",color:2,date:"",goal:70}],
+ tasks:[],calc:{att:"",pass:"",rows:[{s:"",v:""},{s:"",v:""},{s:"",v:""}]}};D.subjects.forEach(function(s){D.tasks=D.tasks.concat(starters(s,D.tasks))});return D}
+var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+function fix(){if(!S||!S.tasks||!S.subjects)S=defaults();S.settings=Object.assign({},defaults().settings,S.settings);
+ if(typeof S.settings.acc!=="number")S.settings.acc=0;if(!S.calc)S.calc=defaults().calc;if(!S.prog)S.prog={};S.subjects.forEach(function(s,i){if(s.color==null)s.color=i%6})}
+fix();
+var tgu=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(tgu&&!S.settings.name)S.settings.name=tgu.first_name||"";
+var save=function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+var tab="practice",filter="active",popId=null;
+var P={s:null,c:null,i:0,pick:null,score:0,done:false};
+var BANK=[
+{n:'Математика',e:'📐',col:0,secs:[
+{n:'Тригонометрия',q:[
+['Чему равен sin 30°?',['1/2','√3/2','1','0'],0,'Значение синуса 30° равно 1/2.'],
+['Чему равно sin²x + cos²x?',['0','1','2','cos 2x'],1,'Это основное тригонометрическое тождество.'],
+['Чему равен sin 2x?',['sin²x − cos²x','2 sin x cos x','2 sin x + 2 cos x','cos²x − sin²x'],1,'Формула двойного угла: sin 2x = 2 sin x cos x.']]},
+{n:'Стереометрия',q:[
+['Объём куба с ребром 3 равен…',['9','18','27','81'],2,'V = a³ = 3³ = 27.'],
+['Объём шара радиуса R равен…',['4πR²','(4/3)πR³','(2/3)πR³','πR³'],1,'V = (4/3)πR³. Формула 4πR² описывает площадь поверхности.'],
+['Сколько рёбер у треугольной призмы?',['6','9','12','5'],1,'У двух оснований по 3 ребра и ещё 3 боковых: 3 + 3 + 3 = 9.']]},
+{n:'Алгебра',q:[
+['Корни уравнения x² − 5x + 6 = 0:',['1 и 6','2 и 3','−2 и −3','−1 и 6'],1,'По теореме Виета сумма корней равна 5, произведение 6: это 2 и 3.'],
+['Чему равен log₂ 8?',['2','3','4','8'],1,'2³ = 8, поэтому log₂ 8 = 3.'],
+['Решите неравенство 2x − 6 > 0:',['x < 3','x > 3','x > −3','x > 6'],1,'2x > 6, откуда x > 3.']]},
+{n:'Планиметрия',q:[
+['Сумма углов треугольника равна…',['90°','180°','270°','360°'],1,'Сумма углов любого треугольника равна 180°.'],
+['Площадь круга радиуса 2 равна…',['2π','4π','8π','π'],1,'S = πR² = π · 2² = 4π.'],
+['Катеты прямоугольного треугольника 6 и 8. Гипотенуза равна…',['9','10','12','14'],1,'По теореме Пифагора: √(36 + 64) = 10.']]}]},
+{n:'Физика',e:'⚛️',col:1,secs:[
+{n:'Кинематика',q:[
+['Единица скорости в СИ:',['м/с','км/ч','м/с²','Н'],0,'В СИ скорость измеряют в метрах в секунду.'],
+['Тело движется равномерно со скоростью 5 м/с. Какой путь оно пройдёт за 10 с?',['0,5 м','2 м','15 м','50 м'],3,'S = v · t = 5 · 10 = 50 м.'],
+['Ускорение свободного падения у поверхности Земли примерно равно:',['1,6 м/с²','9,8 м/с²','98 м/с²','0 м/с²'],1,'g ≈ 9,8 м/с² (в задачах часто берут 10).']]},
+{n:'Динамика',q:[
+['Второй закон Ньютона записывается так:',['F = mv','F = ma','F = m/a','F = a/m'],1,'Сила равна произведению массы на ускорение.'],
+['Сила 10 Н действует на тело массой 2 кг. Ускорение равно:',['0,2 м/с²','5 м/с²','20 м/с²','12 м/с²'],1,'a = F/m = 10/2 = 5 м/с².'],
+['Единица силы в СИ:',['Дж','Вт','Н','Па'],2,'Силу измеряют в ньютонах.']]},
+{n:'Электричество',q:[
+['Закон Ома для участка цепи:',['I = UR','I = U/R','I = R/U','I = U + R'],1,'Сила тока равна напряжению, делённому на сопротивление.'],
+['Сопротивление 10 Ом, напряжение 20 В. Сила тока равна:',['0,5 А','2 А','10 А','200 А'],1,'I = U/R = 20/10 = 2 А.'],
+['Единица сопротивления в СИ:',['Ампер','Вольт','Ватт','Ом'],3,'Сопротивление измеряют в омах.']]}]},
+{n:'Русский язык',e:'📖',col:2,secs:[
+{n:'Орфография',q:[
+['В каком слове пишется приставка ПРИ-?',['пр…красный','пр…морский','пр…небречь','пр…следовать'],1,'Приморский значит «расположенный у моря»: ПРИ- означает близость. В остальных словах ПРЕ-.'],
+['Выберите правильное написание:',['исскуство','искусство','искуство','искусстфо'],1,'Это словарное слово: «искусство» нужно запомнить.'],
+['В каком слове пишется НН?',['ветре?ый','серебря?ый','стекля?ый','ржа?ой'],2,'«Стеклянный» входит в группу исключений: деревянный, стеклянный, оловянный.']]},
+{n:'Пунктуация',q:[
+['Сколько запятых нужно в предложении: «Я пришёл когда стемнело»?',['0','1','2','3'],1,'Придаточная часть отделяется запятой: Я пришёл, когда стемнело.'],
+['Какое предложение записано правильно?',['Москва столица России.','Москва — столица России.','Москва, столица России.','Москва: столица России.'],1,'Между подлежащим и сказуемым, выраженными существительными в именительном падеже, ставится тире.'],
+['Какой знак ставится перед «но» в предложении «Холодно но солнечно»?',['Запятая','Тире','Двоеточие','Точка с запятой'],0,'Перед противительным союзом «но» ставится запятая.']]}]},
+{n:'Химия',e:'🧪',col:3,secs:[
+{n:'Неорганическая химия',q:[
+['Формула воды:',['H₂O₂','H₂O','HO₂','H₃O'],1,'Молекула воды состоит из двух атомов водорода и одного кислорода.'],
+['Какое вещество является кислотой?',['NaOH','HCl','NaCl','CaO'],1,'HCl — соляная кислота. NaOH — основание, NaCl — соль, CaO — оксид.'],
+['Какой газ выделяется при реакции цинка с соляной кислотой?',['O₂','H₂','CO₂','Cl₂'],1,'Zn + 2HCl → ZnCl₂ + H₂↑.']]},
+{n:'Расчёты',q:[
+['Молярная масса CO₂ равна…',['28 г/моль','44 г/моль','32 г/моль','60 г/моль'],1,'12 + 2 · 16 = 44 г/моль.'],
+['Какое количество вещества составляют 18 г воды (M = 18 г/моль)?',['0,5 моль','1 моль','2 моль','18 моль'],1,'n = m/M = 18/18 = 1 моль.'],
+['В 80 г воды растворили 20 г соли. Массовая доля соли равна…',['10%','20%','25%','80%'],1,'w = 20 / (20 + 80) = 20%.']]}]},
+{n:'Биология',e:'🧬',col:4,secs:[
+{n:'Строение клетки',q:[
+['В каком органоиде происходит фотосинтез?',['Митохондрия','Рибосома','Хлоропласт','Ядро'],2,'Фотосинтез идёт в хлоропластах, содержащих хлорофилл.'],
+['Какой органоид называют «энергетической станцией» клетки?',['Лизосома','Митохондрия','Вакуоль','Комплекс Гольджи'],1,'В митохондриях синтезируется АТФ.'],
+['Где у эукариот находится основная часть ДНК?',['В ядре','В рибосомах','В лизосомах','В клеточной стенке'],0,'Основная часть ДНК эукариот заключена в ядре.']]},
+{n:'Генетика',q:[
+['При скрещивании Aa × Aa расщепление по генотипу:',['1:1','3:1','1:2:1','9:3:3:1'],2,'Получаются AA, Aa, Aa и aa, то есть 1:2:1.'],
+['Организм с генотипом Aa называется…',['Гомозиготой','Гетерозиготой','Рецессивом','Мутантом'],1,'Разные аллели одного гена означают гетерозиготу.'],
+['Расщепление по фенотипу в F2 при моногибридном скрещивании с полным доминированием:',['1:1','3:1','9:3:3:1','1:2:1'],1,'Три особи с доминантным признаком на одного с рецессивным, то есть 3:1.']]}]}
+];
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var subj=function(id){return S.subjects.filter(function(s){return s.id===id})[0]};
+var grad=function(i){var p=PAL[i]||PAL[0];return"linear-gradient(135deg,"+p[0]+","+p[1]+")"};
+function days(s){if(!s)return null;var t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(s+"T00:00:00")-t)/864e5)}
+function fmt(s){var d=days(s);return d===0?"Сегодня":d===1?"Завтра":d===-1?"Вчера":new Date(s+"T00:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"short"})}
+function plural(n,a,b,c){n=Math.abs(n)%100;var k=n%10;if(n>10&&n<20)return c;if(k===1)return a;if(k>1&&k<5)return b;return c}
+function applyTheme(){var s=S.settings,r=document.documentElement,p=PAL[s.acc]||PAL[0],d=s.theme==="dark";
+ if(s.theme==="auto"){try{d=matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}}
+ r.style.setProperty("--acc",p[0]);r.style.setProperty("--acc2",p[1]);r.setAttribute("data-theme",d?"dark":"light")}
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme)}catch(e){}
+
+var PLUS='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+function ring(p,txt,anim){var off=251.3*(1-p);
+ return'<div class=rw><svg width=96 height=96 viewBox="0 0 96 96" fill=none stroke-width=9><circle class=tr cx=48 cy=48 r=40></circle><circle class=rg cx=48 cy=48 r=40 data-t="'+off+'" style="stroke-dashoffset:'+(anim?251.3:off)+'"></circle></svg><b>'+txt+'</b></div>'}
+
+function viewTasks(anim){
+ var st=S.settings,goal=st.daily||3,tn=S.tasks.filter(function(t){return t.doneAt===iso()}).length,d=days(st.examDate);
+ var h='<div class=hero>'+ring(Math.min(1,tn/goal),tn+"/"+goal,anim)+'<div><div class=hi>'+(st.name?"Привет, "+esc(st.name)+"!":"Подготовка к ЦТ")+'</div>'+
+  (d!==null&&d>=0?'<div class=big>'+d+'</div><div class=hs>'+plural(d,"день","дня","дней")+' до ЦТ</div>':'<div class=hs style="margin-top:6px">Цель на сегодня: '+goal+' '+plural(goal,"дело","дела","дел")+'.<br>Дату ЦТ укажите в настройках.</div>')+'</div></div>';
+ h+='<div class=chips>'+[["active","Активные"],["done","Выполненные"],["all","Все"]].map(function(f){return'<button class="chip '+(filter===f[0]?"on":"")+'" data-f="'+f[0]+'">'+f[1]+'</button>'}).join("")+"</div>";
+ var list=S.tasks.filter(function(t){return filter==="all"||(filter==="done")===t.done}).sort(function(a,b){return(a.due||"9999").localeCompare(b.due||"9999")});
+ if(!list.length)h+='<div class=empty><b>'+(filter==="done"?"🌱":"✨")+'</b>'+(filter==="done"?"Пока ничего не выполнено":"Напоминаний нет. Нажмите «+», чтобы добавить")+'</div>';
+ list.forEach(function(t){var s=subj(t.subj),dd=days(t.due),late=!t.done&&dd!==null&&dd<0;
+  h+='<div class="row '+(t.done?"done":"")+(popId===t.id?" pop":"")+'" data-et="'+t.id+'"><button class=ck data-ck="'+t.id+'" aria-label="Отметить"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class=main><div class=t>'+esc(t.title)+'</div><div class="meta">'+(s?'<i class=dot style="background:'+grad(s.color)+'"></i>'+esc(s.name):"Без предмета")+(t.due?'<span class="'+(late?"late":"")+'">· '+fmt(t.due)+'</span>':"")+'</div></div><button class=del data-del="'+t.id+'" aria-label="Удалить"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>'});
+ popId=null;
+ return h+'<button class=fab data-add=task aria-label="Добавить задание">'+PLUS+'</button>';
+}
+function viewSubjects(anim){
+ var h="<h1>Предметы</h1><p class=sub>Что сдаёте на ЦТ</p>";
+ if(!S.subjects.length)return h+'<div class=empty><b>📚</b>Добавьте первый предмет</div><button class=fab data-add=subject aria-label="Добавить предмет">'+PLUS+'</button>';
+ h+='<div class=grid>';
+ S.subjects.forEach(function(s){var ts=S.tasks.filter(function(t){return t.subj===s.id}),dn=ts.filter(function(t){return t.done}).length,pct=ts.length?Math.round(dn/ts.length*100):0,d=days(s.date);
+  h+='<button class=sc data-es="'+s.id+'" style="background:'+grad(s.color)+'"><span class=e>'+esc(s.emoji||"📘")+'</span><span class=t>'+esc(s.name)+'</span><span class=meta>'+dn+"/"+ts.length+" заданий"+(s.goal?" · цель "+esc(s.goal):"")+'</span>'+(d!==null&&d>=0?'<span class=meta>через '+d+" "+plural(d,"день","дня","дней")+'</span>':"")+'<span class=bar><i style="width:'+(anim?0:pct)+'%" data-w="'+pct+'"></i></span></button>'});
+ return h+'</div><button class=fab data-add=subject aria-label="Добавить предмет">'+PLUS+'</button>';
+}
+function settingsInner(){
+ var st=S.settings,d=days(st.examDate),done=S.tasks.filter(function(t){return t.done}).length,ava=st.avatar||(st.name?st.name[0].toUpperCase():"🎓");
+ return"<h1>Настройки</h1><p class=sub>Всё можно изменить</p>"+
+ '<div class=prof data-prof=1><div class=ava>'+esc(ava)+'</div><div style="min-width:0"><div class=n>'+esc(st.name||"Добавьте имя")+'</div><div class=meta>'+esc([st.grade,st.year?"ЦТ "+st.year:""].filter(Boolean).join(" · "))+'</div>'+(st.target?'<div class=meta>🎯 '+esc(st.target)+'</div>':"")+'<div class=meta>Нажмите, чтобы изменить</div></div></div>'+
+ '<div class=stats><div><b>'+done+'</b><span>сделано</span></div><div><b>'+S.subjects.length+'</b><span>предметов</span></div><div><b>'+(d!==null&&d>=0?d:"—")+'</b><span>дней до ЦТ</span></div></div>'+
+ '<div class=sec><h3>Экзамены</h3><label>Дата первого экзамена ЦТ</label><input id=s-date type=date value="'+esc(st.examDate)+'"></div>'+
+ '<div class=sec><h3>Оформление</h3><div class=sw>'+PAL.map(function(p,i){return'<button data-acc="'+i+'" class="'+(st.acc===i?"on":"")+'" style="background:'+grad(i)+'" aria-label="Цвет"></button>'}).join("")+'</div><div class=seg>'+[["auto","Авто"],["light","Светлая"],["dark","Тёмная"]].map(function(o){return'<button data-th="'+o[0]+'" class="'+(st.theme===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</div></div>'+
+ '<div class=sec><h3>Данные</h3><div class=acts style="margin-top:10px"><button class="btn g" data-act=export>Экспорт</button><button class="btn g" data-act=import>Импорт</button></div><div class=acts style="margin-top:6px"><button class="btn g" data-act=starters>Добавить стартовые напоминания</button></div><div class=acts style="margin-top:6px"><button class="btn d" data-act=reset>Сбросить всё</button></div></div><div class=acts><button class=btn data-x=cancel>Готово</button></div>';
+}
+function render(anim){
+ applyTheme();refreshSet();var a=document.getElementById("app");
+ a.className=anim?"enter":"";
+ a.innerHTML=tab==="practice"?viewPractice():tab==="tasks"?viewTasks(anim):tab==="subjects"?viewSubjects(anim):viewAdmission();
+ if(tab==="admission")calcUpdate();
+ if(anim)Array.prototype.forEach.call(a.children,function(c,i){c.style.setProperty("--i",Math.min(i,12))});
+ var nv=document.getElementById("nav");nv.querySelector(".ind").style.transform="translateX("+NAV.indexOf(tab)*100+"%)";
+ Array.prototype.forEach.call(nv.querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-tab")===tab)});
+ if(anim)requestAnimationFrame(function(){requestAnimationFrame(function(){
+  var r=a.querySelector(".rg");if(r)r.style.strokeDashoffset=r.getAttribute("data-t");
+  Array.prototype.forEach.call(a.querySelectorAll("[data-w]"),function(i){i.style.width=i.getAttribute("data-w")+"%"})})});
+}
+
+var A={u:'',m:true,r:false,n:25,f:'b'};
+var PROF={t:{r:['mat','fiz','rus']},e:{r:['mat','ino','rus']},l:{r:['soc','ino','rus']},m:{r:['bio','him','rus']},h:{r:['his','rus'],x:1},g:{r:['ino','rus'],x:1}};
+var PL={t:'Математика, физика, рус./бел. язык',e:'Математика, иностранный язык, рус./бел. язык',l:'Обществоведение, иностранный язык, рус./бел. язык',m:'Биология, химия, рус./бел. язык',h:'История, рус./бел. язык и др.',g:'Иностранный язык, рус./бел. язык'};
+var DB=[
+['БГУИР','Программная инженерия',391.5,394.5,'t'],['БГУИР','Информационные системы и технологии',385.5,392,'t'],['БГУИР','Информатика и технологии программирования',383.5,388.5,'t'],['БГУИР','Искусственный интеллект',380.5,380.5,'t'],['БГУИР','Электронная экономика',380.5,394.5,'t'],['БГУИР','Электронные системы и технологии',369,368,'t'],['БГУИР','Информационная безопасность',366.5,366.5,'t'],['БГУИР','Цифровой маркетинг',365,390.5,'t'],['БГУИР','Системы управления информацией',355.5,376.5,'t'],['БГУИР','Компьютерная инженерия (ФКП)',353.5,367.5,'t'],['БГУИР','Киберфизические системы',323.5,358.5,'t'],
+['БНТУ','Робототехнические системы',380,0,'t'],['БНТУ','Электроэнергетика (электроэнергетические системы)',371,0,'t'],['БНТУ','Программная инженерия',363,0,'t'],['БНТУ','Электроэнергетика (электроснабжение)',357,0,'t'],['БНТУ','Автоматизация (компьютерная мехатроника)',355,0,'t'],['БНТУ','Строительство зданий (ПГС)',354,0,'t'],['БНТУ','Атомные электростанции (проектирование и эксплуатация)',350,0,'t'],['БНТУ','Геодезия',342,0,'t'],['БНТУ','Информационные системы и технологии',329,0,'t'],['БНТУ','Теплоэнергетика (промышленная)',316,0,'t'],['БНТУ','Автомобили, тракторы (автомобилестроение)',293,0,'t'],['БНТУ','Строительство транспортных коммуникаций (мосты)',292,0,'t'],['БНТУ','Технология машиностроения',292,0,'t'],['БНТУ','Эксплуатация автомобилей и автосервис',277,0,'t'],
+['БГЭУ','Лингвистическое обеспечение межкультурной коммуникации',377,380,'g'],['БГЭУ','Экономическая информатика',369,377,'e'],['БГЭУ','Мировая экономика',366,370,'e'],['БГЭУ','Бизнес-администрирование',365,380,'e'],['БГЭУ','Правоведение',363,360,'l'],['БГЭУ','Политология',358,349,'l'],['БГЭУ','Логистика',357,347,'e'],['БГЭУ','Маркетинг',349,358,'e'],['БГЭУ','Социология',347,346,'l'],['БГЭУ','Менеджмент',346,360,'e'],['БГЭУ','Экономика',340,358,'e'],['БГЭУ','Рекламная деятельность',335,356,'e'],['БГЭУ','Госуправление и экономика',330,351,'e'],['БГЭУ','Экономика и управление',326,341,'e'],['БГЭУ','Финансы и кредит',325,324,'e'],['БГЭУ','Национальная экономика',324,335,'e'],['БГЭУ','Статистика',324,315,'e'],['БГЭУ','Коммерция',318,325,'e'],['БГЭУ','Бухгалтерский учёт, анализ и аудит',306,290,'e'],['БГЭУ','Товароведение',296,276,'e'],
+['БГУ','Международная конфликтология',395,0,'l'],['БГУ','Международное право',394,0,'l'],['БГУ','Международные отношения',394,0,'l'],['БГУ','Мировая экономика (ФМО)',393,0,'e'],['БГУ','Востоковедение',387,0,'g'],['БГУ','Менеджмент (экономический факультет)',386,0,'e'],['БГУ','Менеджмент (ФМО)',385,0,'e'],['БГУ','Международная логистика',383,0,'e'],['БГУ','Африканистика',382,0,'g'],['БГУ','Таможенное дело',335,0,'e'],
+['БГМУ','Стоматология',388,0,'m'],['БГМУ','Лечебное дело',338,0,'m'],['БГМУ','Педиатрия',320,0,'m'],['БГМУ','Фармация',283.5,282,'m'],['БГМУ','Медико-профилактическое дело',273.5,271,'m'],
+['ГрГУ','Лингвистическое обеспечение межкультурной коммуникации',376,385,'g'],['ГрГУ','Международное право',371,353,'l'],['ГрГУ','Правоведение',362,350,'l'],['ГрГУ','Программная инженерия',362,371,'t'],['ГрГУ','Управление информационными ресурсами',362,364,'t'],['ГрГУ','Искусственный интеллект',360,361,'t'],['ГрГУ','Экономическое право',360,349,'l'],['ГрГУ','Электронная экономика',360,355,'e'],['ГрГУ','Кибербезопасность',350,350,'t'],['ГрГУ','Экономика и управление',340,367,'e'],['ГрГУ','Менеджмент',339,339,'e'],['ГрГУ','Финансы и кредит',336,333,'e'],['ГрГУ','История',325,307,'h'],['ГрГУ','Прикладная математика',324,323,'t'],['ГрГУ','Биохимия',316,328,'m'],['ГрГУ','Биология',287,297,'m'],
+['ВГУ','Международное право',385,370,'l'],['ВГУ','Правоведение',351,342,'l'],['ВГУ','Программная инженерия',351,316,'t'],['ВГУ','Лингвистическое обеспечение межкультурной коммуникации',335,0,'g'],['ВГУ','Историческое образование',326,294,'h'],['ВГУ','Романо-германская филология',319,331,'g'],['ВГУ','Информационные системы и технологии',299,289,'t'],
+['БрГТУ','Программная инженерия',369,369,'t'],['БрГТУ','Искусственный интеллект',341,356,'t'],['БрГТУ','Системы управления информацией',320,323,'t'],['БрГТУ','Компьютерная инженерия',304,343,'t']];
+var DBP=[['БГУИР','Программная инженерия (ФКСиС)',355,0,'t'],['БГУИР','Электронная экономика',332,0,'t'],['БГУИР','Программная инженерия (ФКП)',325,0,'t'],['БГУИР','Информатика и технологии программирования',323,0,'t'],['БГУИР','Информационная безопасность',276,0,'t'],['БГУИР','Информационные системы и технологии',269,0,'t'],['БГУИР','Информационные и управляющие системы физических установок',226,0,'t'],['БГУИР','Компьютерная инженерия (ФКП)',220,0,'t'],['БГУИР','Системы и сети инфокоммуникаций',202,0,'t'],['БГУИР','Радиосистемы и радиотехнологии',200,0,'t'],['БГУИР','Компьютерная инженерия (ФКСиС)',199,0,'t'],['БГУИР','Сверхвысокочастотные системы',198,0,'t'],
+['БГУ','Интеллектуальная электроника',336,0,'t'],['БГУ','Восточная (китайская) филология',330,0,'g'],['БГУ','Компьютерная физика',325,0,'t'],['БГУ','Кибербезопасность',320,0,'t'],['БГУ','Прикладная информатика',302,0,'t'],['БГУ','Биохимия',300,0,'m'],['БГУ','Биоинженерия и биоинформатика',300,0,'m'],['БГУ','Биотехнология',298,0,'m'],['БГУ','Романо-германская (английская) филология',296,0,'g'],['БГУ','Биология',295,0,'m'],['БГУ','Современные иностранные языки',292,0,'g'],['БГУ','Фундаментальная и прикладная биотехнология',290,0,'m'],['БГУ','Романо-германская (немецкая) филология',290,0,'g'],['БГУ','Романо-германская (итальянская) филология',289,0,'g'],['БГУ','Микробиология',278,0,'m'],['БГУ','Экология',275,0,'m'],['БГУ','Страноведение и переводческая деятельность',269,0,'g'],['БГУ','Радиофизика и информационные технологии',248,0,'t']];
+var DBS={b:DB,p:DBP},byP=function(a,b){return b[2]-a[2]};DB.sort(byP);DBP.sort(byP);
+var _st;function saveSoon(){clearTimeout(_st);_st=setTimeout(save,300)}
+var lq=0,lt,ln;function queueList(t,n){lt=t;ln=n;if(lq)return;lq=1;requestAnimationFrame(function(){lq=0;listUpdate(lt,ln)})}
+function fmtN(x){return String(x).replace('.',',')}
+function chance(t,p,q){var sc=8+(q?Math.min(12,Math.abs(p-q)*0.5):4),r=Math.round(100/(1+Math.exp(-(t-p)/sc)));return Math.max(1,Math.min(99,r))}
+function myKeys(){var ids=S.calc.rows.map(function(r){return r.s}).filter(Boolean),list=S.subjects.filter(function(s){return ids.indexOf(s.id)>=0}),o={},c=0;
+ list.forEach(function(s){var n=s.name.toLowerCase(),k=/мат/.test(n)?'mat':/физ/.test(n)?'fiz':/хим/.test(n)?'him':/биол/.test(n)?'bio':/русск|белорус|беларуск|мова/.test(n)?'rus':/англ|иностр|немец|франц|испан|китай/.test(n)?'ino':/общест/.test(n)?'soc':/истор/.test(n)?'his':'u'+s.id;if(!o[k]){o[k]=1;c++}});o.n=c;return o}
+function fits(p,k){var P0=PROF[p],out=0,key;for(key in k){if(key!=='n'&&P0.r.indexOf(key)<0)out++}return out<=(P0.x?1:0)&&(k.n<3||P0.r.every(function(q){return k[q]}))}
+function listSec(){var us=[];DBS[A.f].forEach(function(d){if(us.indexOf(d[0])<0)us.push(d[0])});
+ var op='<option value="">Все вузы</option>'+us.map(function(u){return'<option'+(A.u===u?' selected':'')+'>'+u+'</option>'}).join('');
+ return'<div class=sec><h3>Куда можно поступить</h3><div class=seg style="margin:8px 0 10px"><button data-af=b class="'+(A.f==='b'?'on':'')+'">Бюджет</button><button data-af=p class="'+(A.f==='p'?'on':'')+'">Платное</button></div><p class=meta style=display:block>Проходные баллы 2026 и ваш шанс</p><div class=chips style="margin:10px 0"><button class="chip'+(A.m?' on':'')+'" data-am=1>По моим предметам</button><button class="chip'+(A.r?' on':'')+'" data-ar=1>Только реальные</button></div><select id=a-uni>'+op+'</select><div id=c-list style="margin-top:12px"></div></div>';
+}
+function listUpdate(tot,n){var box=document.getElementById('c-list');if(!box)return;
+ var keys=myKeys(),ok=n===3,rows=DBS[A.f].filter(function(d){return(!A.u||d[0]===A.u)&&(!A.m||!keys.n||fits(d[4],keys))}).map(function(d){return{d:d,c:ok?chance(tot,d[2],d[3]):null}});
+ if(A.r&&ok)rows=rows.filter(function(r){return r.c>=50});
+ 
+ var h=(ok?'':'<p class=meta style=display:block>Введите три балла в калькуляторе, чтобы увидеть шанс по каждой специальности.</p>')+(A.m&&!keys.n?'<p class=meta style=display:block>Выберите предметы в калькуляторе, и я оставлю только подходящие специальности.</p>':'')+(A.f==='p'?'<p class=meta style=display:block>Платное: данные пока только по БГУИР и БГУ, стоимость обучения не учитывается.</p>':'');
+ if(!rows.length)h+='<div class=empty><b>🔍</b>Ничего не найдено. Снимите фильтры или проверьте выбранные предметы.</div>';
+ rows.slice(0,A.n).forEach(function(r){var d=r.d,dl=d[3]?d[2]-d[3]:0,cls=r.c>=70?'ch-h':r.c>=35?'ch-m':'ch-l';
+  h+='<div class=row style=margin-bottom:8px><div class=main><div class=t>'+esc(d[1])+'</div><div class=meta>'+esc(d[0])+' · проходной '+fmtN(d[2])+(dl?' ('+(dl>0?'↑':'↓')+fmtN(Math.abs(dl))+' к 2025)':'')+'</div><div class=meta>'+PL[d[4]]+'</div></div>'+(ok?'<div class="pb '+cls+'">'+r.c+'%</div>':'')+'</div>'});
+ if(rows.length>A.n)h+='<button class="btn g" style="width:100%" data-ap=1>Показать ещё</button>';
+ h+='<p class=meta style=display:block>Проходные баллы 2026 года, дневная форма (по данным приёмных комиссий, ymno.by, kudapostupat.by). Бюджет: 8 вузов (БГУ, БГУИР, БНТУ, БГЭУ, БГМУ, ГрГУ, ВГУ, БрГТУ), платное: БГУИР и БГУ. Шанс это оценка по прошлогодним цифрам, а не гарантия: проходной балл каждый год новый. Предметы указаны типовые, уточните у вуза.</p>';
+ box.innerHTML=h}
+function viewAdmission(){
+ var c=S.calc,opt=function(sel){return'<option value="">Предмет</option>'+S.subjects.map(function(s){return'<option value="'+s.id+'"'+(s.id===sel?" selected":"")+'>'+esc(s.emoji+" "+s.name)+'</option>'}).join("")};
+ var rows=c.rows.map(function(r,i){return'<div class=cr><select data-cs="'+i+'">'+opt(r.s)+'</select><input data-cv="'+i+'" type=text inputmode=decimal autocomplete=off placeholder="Балл" value="'+esc(r.v)+'"></div>'}).join("");
+ return'<h1>Поступление</h1><p class=sub>Считаем конкурсный балл</p>'+
+ '<div class=sec><h3>Калькулятор баллов</h3><label>Средний балл аттестата (0–10)</label><input id=c-att type=text inputmode=decimal autocomplete=off placeholder="Например, 8,5" value="'+esc(c.att)+'"><label>Баллы за три испытания (0–100)</label>'+rows+'<label>Проходной балл, к которому стремитесь</label><input id=c-pass type=text inputmode=decimal autocomplete=off placeholder="Например, 320" value="'+esc(c.pass)+'"><div class=res><b id=c-tot>0</b> <span>из 400</span></div><div class=meter><i id=c-bar></i></div><div class=meta id=c-br style="justify-content:center"></div><div id=c-ver></div><div class=acts><button class="btn g" data-calc=goals>Подставить цели из предметов</button></div></div>'+
+ listSec()+'<div class="sec info"><h3>Как считается конкурсный балл</h3><p>Сумма баллов трёх испытаний (до 100 за каждое) плюс средний балл аттестата, умноженный на 10 (до 100). Максимум 400.</p></div>'+
+ '<div class="sec info"><h3>Что сдавать</h3><ul><li>Выпускники школ 2026 года: два ЦЭ (централизованный экзамен) и один ЦТ.</li><li>Выпускники прошлых лет и колледжей: три ЦТ.</li><li>Набор предметов зависит от специальности, его указывает вуз.</li></ul></div>'+
+ '<div class="sec info"><h3>Важно знать</h3><ul><li>Сертификаты ЦЭ и ЦТ действуют 2 года.</li><li>Не менее 20% бюджетных мест остаются для общего конкурса (на медицинских специальностях не менее 10%).</li><li>Целевое обучение и сокращённая форма идут по отдельным условиям.</li><li>Проходной балл меняется каждый год и зависит от вуза и специальности.</li></ul></div>'+
+ '<p class=meta style="display:block">Данные по правилам приёма 2026 года. Для 2027 года проверьте актуальные правила на сайте вуза и на kudapostupat.by.</p>';
+}
+function calcUpdate(){
+ var c=S.calc,num=function(x){var y=parseFloat(String(x).replace(",","."));return isNaN(y)?NaN:y},att=Math.min(10,Math.max(0,num(c.att)||0)),sum=0,n=0,r1=function(x){return Math.round(x*10)/10};
+ c.rows.forEach(function(r){var v=num(r.v);if(!isNaN(v)){sum+=Math.min(100,Math.max(0,v));n++}});
+ var tot=r1(sum+att*10),p=num(c.pass),v="";
+ if(p>0){if(tot>=p&&n===3)v='<div class=verdict>Проходите с запасом '+r1(tot-p)+' б.</div>';
+  else{var need=r1((p-att*10)/3);v='<div class="verdict no">'+(n<3?"Введите все три балла. ":"Не хватает "+r1(p-tot)+" б. ")+(need>100?"Даже со 100 за каждое испытание не хватит.":"Чтобы набрать "+p+", нужно в среднем "+need+" на каждом испытании.")+'</div>'}}
+ var T=document.getElementById("c-tot");if(!T)return;T.textContent=tot;document.getElementById("c-br").textContent="Испытания: "+r1(sum)+" ("+n+" из 3) · аттестат: "+r1(att*10);document.getElementById("c-ver").innerHTML=v;queueList(tot,n);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){var b=document.getElementById("c-bar");if(b)b.style.width=Math.min(100,tot/4)+"%"})})}
+var setOv=null;
+function openSettings(){
+ setOv=openOv(settingsInner(),function(e,x,ov){
+  var el=e.target.closest("[data-acc],[data-th],[data-act],[data-prof]");if(!el)return;hap();
+  var g=function(n){return el.getAttribute(n)};
+  if(g("data-prof"))editProfile();
+  else if(g("data-acc")){S.settings.acc=+g("data-acc");save();render(false)}
+  else if(g("data-th")){S.settings.theme=g("data-th");save();render(false)}
+  else if(g("data-act")==="export")dataSheet("export");
+  else if(g("data-act")==="import")dataSheet("import");
+  else if(g("data-act")==="starters"){var n=0;S.subjects.forEach(function(s){var a=starters(s,S.tasks);n+=a.length;S.tasks=S.tasks.concat(a)});save();render(false);var b=setOv.querySelector("[data-act=starters]");if(b)b.textContent=n?"Добавлено: "+n:"Все стартовые напоминания уже есть"}
+  else if(g("data-act")==="reset")ask("Удалить все данные и начать заново?",function(){S=defaults();fix();save();render(true)})});
+ setOv.classList.add("full");
+}
+function refreshSet(){if(setOv&&document.body.contains(setOv)){var sh=setOv.querySelector(".sheet"),st=sh.scrollTop;sh.innerHTML='<i class=grab></i>'+settingsInner();sh.scrollTop=st}}
+function curSec(){return BANK[P.s].secs[P.c]}
+function startQ(ci){P.c=ci;P.i=0;P.pick=null;P.score=0;P.done=false}
+function answer(k){if(P.pick!==null)return;var q=curSec().q[P.i];P.pick=k;if(k===q[2])P.score++;S.prog[P.s+'.'+P.c+'.'+P.i]=k===q[2]?1:0;save()}
+function viewPractice(){
+ var h='',b=P.s===null?null:BANK[P.s];
+ if(!b){
+  h='<h1>Задания</h1><p class=sub>Выберите предмет и раздел</p><div class=grid>';
+  BANK.forEach(function(x,i){var n=0,k=0;x.secs.forEach(function(s,ci){s.q.forEach(function(q,qi){n++;if(S.prog[i+'.'+ci+'.'+qi]===1)k++})});
+   h+='<button class=sc data-ps='+i+' style="background:'+grad(x.col)+'"><span class=e>'+x.e+'</span><span class=t>'+x.n+'</span><span class=meta>'+x.secs.length+' '+plural(x.secs.length,'раздел','раздела','разделов')+' · верно '+k+'/'+n+'</span></button>'});
+  return h+'</div>'}
+ if(P.c===null){
+  h='<button class="chip back" data-pb=1>← Назад</button><h1>'+b.e+' '+b.n+'</h1><p class=sub>Выберите раздел</p>';
+  b.secs.forEach(function(s,ci){var k=0;s.q.forEach(function(q,qi){if(S.prog[P.s+'.'+ci+'.'+qi]===1)k++});
+   h+='<div class=row data-pc='+ci+'><div class=main><div class=t>'+s.n+'</div><div class=meta>'+s.q.length+' '+plural(s.q.length,'вопрос','вопроса','вопросов')+' · верно '+k+'</div></div><span style="color:var(--mute);font-size:22px">›</span></div>'});
+  return h}
+ var s=b.secs[P.c];
+ if(P.done){var pc=Math.round(P.score/s.q.length*100);
+  return'<h1>'+s.n+'</h1><p class=sub>Результат</p><div class=sec><div class=score>'+P.score+'/'+s.q.length+'</div><p class=meta style="justify-content:center">'+(pc===100?'Отлично! 🎉':pc>=60?'Хорошо, продолжайте 💪':'Стоит повторить тему 📚')+'</p><div class=acts><button class="btn g" data-pb=1>К разделам</button><button class=btn data-pr=1>Ещё раз</button></div></div>'}
+ var q=s.q[P.i];
+ h='<button class="chip back" data-pb=1>← Назад</button><p class=sub style="margin-bottom:8px">'+s.n+' · вопрос '+(P.i+1)+' из '+s.q.length+'</p><div class=meter style="margin:0 0 14px"><i style="width:'+Math.round((P.i+(P.pick!==null?1:0))/s.q.length*100)+'%"></i></div><div class=qt>'+esc(q[0])+'</div>';
+ q[1].forEach(function(o,k){var c='opt';if(P.pick!==null){if(k===q[2])c+=' ok';else if(k===P.pick)c+=' no';else c+=' dim'}h+='<button class="'+c+'" data-po='+k+'>'+esc(o)+'</button>'});
+ if(P.pick!==null)h+='<div class=expl>'+(P.pick===q[2]?'✅ Верно. ':'❌ Неверно. ')+esc(q[3])+'</div><div class=acts><button class=btn data-pn=1>'+(P.i+1>=s.q.length?'Завершить':'Дальше')+'</button></div>';
+ return h}
+function openOv(inner,fn){
+ var ov=document.createElement("div");ov.className="ov";ov.innerHTML='<div class=sheet><i class=grab></i>'+inner+'</div>';
+ ov.addEventListener("click",function(e){var x=e.target.getAttribute&&e.target.getAttribute("data-x");
+  if(e.target===ov||x==="cancel"){closeOv(ov);return}if(fn)fn(e,x,ov)});
+ document.body.appendChild(ov);ov.offsetWidth;ov.classList.add("show");return ov}
+function closeOv(ov){ov.classList.remove("show");setTimeout(function(){ov.remove()},340)}
+function ask(text,yes){openOv('<h2>'+esc(text)+'</h2><div class=acts><button class="btn g" data-x=cancel>Отмена</button><button class=btn data-x=yes>Да</button></div>',function(e,x,ov){if(x==="yes"){closeOv(ov);yes()}})}
+function sheet(title,fields,vals,onSave,onDel){
+ var f=fields.map(function(x){var v=vals[x.k]==null?"":vals[x.k],i;
+  if(x.t==="select")i='<select data-k="'+x.k+'">'+x.o.map(function(o){return'<option value="'+esc(o[0])+'"'+(o[0]===v?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>';
+  else if(x.t==="area")i='<textarea data-k="'+x.k+'">'+esc(v)+'</textarea>';
+  else if(x.t==="qdate")i='<input data-k="'+x.k+'" type=date value="'+esc(v)+'"><div class=chips style="margin:8px 0 0;padding:0"><button class=chip data-qd=0>Сегодня</button><button class=chip data-qd=1>Завтра</button><button class=chip data-qd=7>Через неделю</button><button class=chip data-qd=x>Без даты</button></div>';
+  else if(x.t==="color")i='<div class=sw data-k="'+x.k+'" data-v="'+v+'">'+PAL.map(function(p,n){return'<button data-sw="'+n+'" class="'+(n==v?"on":"")+'" style="background:'+grad(n)+'"></button>'}).join("")+'</div>';
+  else i='<input data-k="'+x.k+'" type="'+(x.t||"text")+'" value="'+esc(v)+'" placeholder="'+esc(x.p||"")+'">';
+  return"<label>"+x.l+"</label>"+i}).join("");
+ openOv('<h2>'+title+'</h2>'+f+'<div class=acts>'+(onDel?'<button class="btn d" data-x=del>Удалить</button>':"")+'<button class="btn g" data-x=cancel>Отмена</button><button class=btn data-x=ok>Сохранить</button></div>',function(e,x,ov){
+  var qd=e.target.closest("[data-qd]");if(qd){var inp=ov.querySelector("input[type=date]"),dv=qd.getAttribute("data-qd");if(dv==="x")inp.value="";else{var dt=new Date();dt.setDate(dt.getDate()+(+dv));inp.value=dt.toLocaleDateString("sv")}hap();return}
+  var sw=e.target.closest("[data-sw]");
+  if(sw){var box=sw.parentNode;box.setAttribute("data-v",sw.getAttribute("data-sw"));Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){b.classList.toggle("on",b===sw)});return}
+  if(x==="del")ask("Удалить?",function(){onDel();closeOv(ov);save();render(false)});
+  else if(x==="ok"){var o={};Array.prototype.forEach.call(ov.querySelectorAll("[data-k]"),function(el){var dv=el.getAttribute("data-v");o[el.getAttribute("data-k")]=dv!==null?dv:el.value});
+   if(fields[0].req&&!o[fields[0].k].trim()){var i=ov.querySelector("[data-k]");i.focus();i.classList.add("err");return}
+   onSave(o);closeOv(ov);save();render(false)}});
+}
+function subjOpts(){return[["","Без предмета"]].concat(S.subjects.map(function(s){return[s.id,s.emoji+" "+s.name]}))}
+function editTask(id){
+ var t=id?S.tasks.filter(function(x){return x.id===id})[0]:{subj:S.subjects[0]?S.subjects[0].id:""};
+ sheet(id?"Изменить напоминание":"Новое напоминание",[{k:"title",l:"Напоминание",p:"Например, решить вариант ЦТ",req:1},{k:"subj",l:"Предмет",t:"select",o:subjOpts()},{k:"due",l:"Дата напоминания",t:"qdate"},{k:"note",l:"Заметка",t:"area"}],t,
+  function(o){if(id)Object.assign(t,o);else{o.id=uid();o.done=false;S.tasks.push(o)}},
+  id?function(){S.tasks=S.tasks.filter(function(x){return x.id!==id})}:null);
+}
+function editSubj(id){
+ var s=id?S.subjects.filter(function(x){return x.id===id})[0]:{emoji:"📘",goal:"",color:S.subjects.length%6};
+ sheet(id?"Изменить предмет":"Новый предмет",[{k:"name",l:"Название",p:"Например, Химия",req:1},{k:"emoji",l:"Эмодзи"},{k:"color",l:"Цвет",t:"color"},{k:"date",l:"Дата экзамена",t:"date"},{k:"goal",l:"Целевой балл",t:"number",p:"0–100"}],s,
+  function(o){o.color=+o.color;if(id)Object.assign(s,o);else{o.id=uid();S.subjects.push(o);S.tasks=S.tasks.concat(starters(o,S.tasks))}},
+  id?function(){S.subjects=S.subjects.filter(function(x){return x.id!==id});S.tasks.forEach(function(t){if(t.subj===id)t.subj=""})}:null);
+}
+function editProfile(){var st=S.settings;
+ sheet("Профиль",[{k:"name",l:"Имя",p:"Как вас зовут?"},{k:"avatar",l:"Аватар (эмодзи)",p:"🎓"},{k:"grade",l:"Класс",t:"select",o:[["9 класс","9 класс"],["10 класс","10 класс"],["11 класс","11 класс"],["Колледж","Колледж"],["Выпускник","Выпускник прошлых лет"]]},{k:"year",l:"Год сдачи ЦТ",t:"number",p:"2027"},{k:"target",l:"Куда поступаете",p:"Вуз и специальность"},{k:"daily",l:"Дел в день",t:"number",p:"3"}],st,
+  function(o){o.name=o.name.trim();o.avatar=o.avatar.trim();o.daily=Math.max(1,parseInt(o.daily,10)||3);Object.assign(st,o)},null)}
+function dataSheet(mode){
+ var ex=mode==="export";
+ openOv('<h2>'+(ex?"Экспорт":"Импорт")+'</h2><p class=meta>'+(ex?"Скопируйте текст и сохраните его у себя.":"Вставьте ранее сохранённый текст.")+'</p><textarea id=dt style="min-height:170px"></textarea><div class=acts><button class="btn g" data-x=cancel>Закрыть</button>'+(ex?'<button class=btn data-x=copy>Копировать</button>':'<button class=btn data-x=ok>Загрузить</button>')+'</div>',function(e,x,ov){
+  var ta=ov.querySelector("#dt");
+  if(x==="copy"){ta.select();try{navigator.clipboard.writeText(ta.value)}catch(e1){try{document.execCommand("copy")}catch(e2){}}e.target.textContent="Скопировано"}
+  if(x==="ok"){try{var d=JSON.parse(ta.value);if(!d.tasks||!d.subjects)throw 0;S=d;fix();save();closeOv(ov);render(true)}catch(err){ov.querySelector("p").textContent="Не удалось прочитать данные. Проверьте текст."}}});
+ if(ex){var t=document.getElementById("dt");t.value=JSON.stringify(S)}
+}
+
+document.addEventListener("click",function(e){
+ var el=e.target.closest("[data-tab],[data-f],[data-ck],[data-et],[data-es],[data-add],[data-acc],[data-th],[data-act],[data-prof],[data-calc],[data-ps],[data-pc],[data-po],[data-pn],[data-pb],[data-pr],[data-am],[data-ar],[data-ap],[data-af],[data-del]");
+ if(!el||el.closest(".ov"))return;
+ var g=function(n){return el.getAttribute(n)};hap();
+ if(g("data-tab")){if(g("data-tab")!==tab){tab=g("data-tab");render(true);window.scrollTo(0,0)}}
+ else if(g("data-f")){filter=g("data-f");render(false)}
+ else if(g("data-ck")){var t=S.tasks.filter(function(x){return x.id===g("data-ck")})[0];t.done=!t.done;t.doneAt=t.done?iso():"";popId=t.done?t.id:null;save();render(false)}
+ else if(g("data-del")){var did=g("data-del");ask("Удалить напоминание?",function(){var r=el.closest(".row");if(r)r.classList.add("out");setTimeout(function(){S.tasks=S.tasks.filter(function(x){return x.id!==did});save();render(false)},240)})}
+ else if(g("data-et"))editTask(g("data-et"));
+ else if(g("data-es"))editSubj(g("data-es"));
+ else if(g("data-add"))g("data-add")==="task"?editTask():editSubj();
+ else if(g("data-prof"))editProfile();
+ else if(g("data-af")){A.f=g("data-af");A.u="";A.n=25;render(false)}
+ else if(g("data-am")){A.m=!A.m;A.n=25;render(false)}
+ else if(g("data-ar")){A.r=!A.r;A.n=25;render(false)}
+ else if(g("data-ap")){A.n+=25;render(false)}
+ else if(g("data-ps")){P.s=+g("data-ps");P.c=null;render(true)}
+ else if(g("data-pc")){startQ(+g("data-pc"));render(true)}
+ else if(g("data-po")){answer(+g("data-po"));render(false)}
+ else if(g("data-pn")){P.i++;P.pick=null;if(P.i>=curSec().q.length)P.done=true;render(true)}
+ else if(g("data-pb")){if(P.c!==null)P.c=null;else P.s=null;P.done=false;render(true)}
+ else if(g("data-pr")){startQ(P.c);render(true)}
+ else if(g("data-calc")){var gs=S.subjects.filter(function(s){return s.goal}).slice(0,3);S.calc.rows.forEach(function(r,i){if(gs[i]){r.s=gs[i].id;r.v=gs[i].goal}});save();render(false)}
+ else if(g("data-acc")){S.settings.acc=+g("data-acc");save();render(false)}
+ else if(g("data-th")){S.settings.theme=g("data-th");save();render(false)}
+ else if(g("data-act")==="export")dataSheet("export");
+ else if(g("data-act")==="import")dataSheet("import");
+ else if(g("data-act")==="reset")ask("Удалить все данные и начать заново?",function(){S=defaults();fix();save();render(true)});
+});
+document.addEventListener("change",function(e){var t=e.target;
+ if(t.id==="s-date"){S.settings.examDate=t.value;save()}
+ else if(t.id==="a-uni"){A.u=t.value;A.n=25;render(false)}
+ else if(t.hasAttribute&&t.hasAttribute("data-cs")){S.calc.rows[+t.getAttribute("data-cs")].s=t.value;save();calcUpdate()}});
+document.addEventListener("input",function(e){var t=e.target,c=S.calc;
+ if(t.id==="c-att")c.att=t.value;else if(t.id==="c-pass")c.pass=t.value;else if(t.hasAttribute&&t.hasAttribute("data-cv"))c.rows[+t.getAttribute("data-cv")].v=t.value;else return;
+ saveSoon();calcUpdate()});
+document.getElementById("gear").addEventListener("click",function(){hap();openSettings()});
+render(true);
+})();
+</script>
+</body>
+</html>
